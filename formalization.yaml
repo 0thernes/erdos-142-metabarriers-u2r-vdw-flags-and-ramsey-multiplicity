@@ -1,0 +1,35 @@
+schema_version: "1.0"
+archive_status: "registered_in_0thernes_research_archive"
+title: "Zero-Mathlib Lean 4 Formalization of Erdos #142 Structural Meta-Barriers, Spectral-Positivity-Free U^{2,2r}/U^{3,2r} Sifting, Diagonal Mixed van der Waerden Primality Boundaries, Additive Flag-SOS Multiplicity Disproofs, Odd-k=5 Quartic-Norm Uniformity Separation, and Rudin Squares-in-AP Energy"
+author:
+  name: "Alexander Stephen Donahue"
+  orcid: "0009-0006-8168-9648"
+  affiliation: "Independent Researcher, Spokane, Washington, USA"
+repository: "https://github.com/0thernes/erdos-142-metabarriers-u2r-vdw-flags-and-ramsey-multiplicity"
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+toolchain: "leanprover/lean4:v4.36.0"
+mathlib: false
+auto_implicit: false
+warning_as_error: true
+zero_sorry: true
+zero_native_decide: true
+zero_custom_axioms: true
+permitted_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+metrics:
+  lean_files: 12
+  lean_lines: 9008
+  lean_theorems: 264
+  lean_declarations: 405
+  audited_declarations: 85
+  choice_free_audited: 35
+  zero_axiom_audited: 5
+  negative_controls: 10
+  palomar_targets: 15
+  python_oracle_checks: 385
+  python_zero_float_ast_audited: true
+peer_reviewed: false
+erdos_142_status: "OPEN_WORLDWIDE"

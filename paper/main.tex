@@ -1,0 +1,509 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces,hyphens]{url}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=3em
+\raggedbottom
+\DeclareRobustCommand{\code}[1]{{\upshape\footnotesize\def\UrlBreaks{\do\_\do\-\do\/\do\.\do\:\do\=}\def\UrlBigBreaks{\do\_\do\-\do\/}\nolinkurl{#1}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title[Erd\H{o}s \#142 Meta-Barriers, $U^{2,2r}/U^{3,2r}$ Sifting, Mixed VdW, Flag SOS \& Rudin Energy]{%
+Erd\H{o}s \#142 Structural Meta-Barriers, Spectral-Positivity-Free $U^{2,2r}/U^{3,2r}$ Sifting,
+Diagonal Mixed van der Waerden Primality Boundaries, Additive Flag-SOS Multiplicity Disproofs,
+Odd-$k=5$ Quartic-Norm Separation, and Rudin Squares-in-AP Energy in Zero-Mathlib Lean~4}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://orcid.org/0009-0006-8168-9648}
+
+\date{December 23, 2026}
+
+\subjclass[2020]{Primary 11B25, 11B30, 05D10; Secondary 11D45, 11P70, 68V20}
+
+\keywords{Erd\H{o}s Problem \#142, Fekete subadditivity, density increment rank barriers,
+Kelley--Meka uniformity norms, fractional additive energy, diagonal mixed van der Waerden numbers,
+additive flag algebras, Ramsey multiplicity, anisotropic quartic norm varieties,
+Rudin squares in arithmetic progressions, Lean~4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained, zero-Mathlib Lean~4.36.0 formalization (\code{9,008} lines across \code{12} modules; \code{264} theorems; \code{405} total declarations; \code{85} declarations audited via \texttt{\#print axioms}) and exact-integer verification suite investigating five structural frontiers surrounding Erd\H{o}s Problem~\#142. Every theorem is machine-checked strictly by the Lean~4.36.0 kernel under \code{autoImplicit = false} and \code{warningAsError = true} with zero \code{sorry}, zero \code{admit}, zero \code{native_decide}, zero custom axioms, and zero heartbeat overrides, independently re-verified via \code{lake env leanchecker --fresh}, a decoupled \code{15}-target Palomar \code{Challenge}/\code{Solution} interface, \code{10} constructive non-vacuity and adversarial negative controls, and an AST-audited zero-float Python oracle (\code{385} exact integer/\code{Fraction} checks plus live kernel tamper rejection).
+
+\textbf{Pillar~1 (Meta-Barriers):} We construct explicit monotone, Fekete-subadditive, product-supermultiplicative deficiency functions oscillating infinitely often across the entire Raghavan--Behrend gap $[1/6, 1/2]$ and across fixed-exponent leading constants $[4/5, 1]$; prove a choice-free Faulhaber unamortized density-increment rank wall locking rank-$4$ Sanders iterations at $c L_0^6 \le 6 D_0$ while proving amortized $O(L_0)$ rank necessity for Behrend's exponent~$1/2$; prove multiplicative scale collapse; and establish an exact finite-scale constructive Fekete / Guerra--Toninelli convergence rate.
+\textbf{Pillar~2 ($U^{2,2r}/U^{3,2r}$ Sifting \& Fractional Energy):} We formalize exact physical-space, zero-Fourier $U^{2,2r}$ $3$-AP sifting over every odd $\Z/N\Z$ and all $r \ge 1$ (Leng--Mili\'cevi\'c), prove a new higher-order weighted-fiber $U^{3,2r}$ $4$-AP sifting theorem over every $\Z/N\Z$ with $\gcd(6,N)=1$ via a zero-division integer H\"older inequality, and formalize Yao Zhi's weighted-collision Cauchy--Schwarz, all-rational fractional-energy log-convexity, and double-popular-sum core truncation.
+\textbf{Pillar~3 (Mixed van der Waerden Primality Boundary):} Via the exact $r_k$-complement bridge $W(k) = \min\{n : r_k(n) \le n - k\}$, we prove the complete biconditional primality characterization $W(k) = k(k-1)+1 \iff \mathrm{IsPrime}(k)$ for all $k \ge 2$ using a Monotone-Jump Classification Lemma, prove the universal shift-$2$ composite lower bound $W(k) \ge (k-1)p + 3$ for every prime $p < k$, refute equality at $k = 10$ via an explicit witness proving $W(10) \ge 69 > 66$, and certify exact $W(2..6) = 3, 7, 12, 21, 28$ in the pure kernel.
+\textbf{Pillar~4 (Additive Flag-SOS Multiplicity):} We formalize exact $2$-color $3$-AP, Schur, and $4$-AP flag identities, universal periodic-lift multiplicativity $M_k(BM, A) = M^2 M_k(B, A)$, all-$M$ infinite non-commonality disproofs for $2$-color $4$-APs ($1/11 < 1/8$ on $\Z/11M\Z$) and $3$-color $3$-APs ($25/361 < 1/9$ on $\Z/19M\Z$), the exact $3$-color monochromatic--rainbow SOS conservation law $2 M_3^{\mathrm{mono}} = R_3^{\mathrm{rainbow}} + \sum_{i<j}(|C_i|-|C_j|)^2$, and a reusable zero-Mathlib \code{FlagPSDCert} rational SOS verifier.
+\textbf{Pillar~5 (Odd-$k=5$ Quartic-Norm Variety \& Rudin Energy):} We construct the anisotropic quartic-norm variety $A_5(p,m) \subset \F_p^{3m+4}$ ($p \equiv 1 \pmod 4$) with exact closed-form cardinality $|A_5(p,m)| = p^{3m+3} - (p^3-1)p^m(2p-1)^m$, $4$th-difference collapse $d_u = 0$, single-coordinate degenerate bounds ($\le 2p^3$ and $\le 2p^5$), $t$-fold $\alpha^8$ scaling, $>50\times$ asymptotic separation at $(5,12)$, and pure-kernel oracle at $(5,1)$ ($|A_5|=10{,}045$, $\#\mathrm{5AP}=11{,}785$); we also formalize the Cushman--Glidewell additive-energy and divisor-function bottleneck for Rudin's squares-in-AP problem together with explicit small-length witnesses $Q(3) \ge 3$, $Q(6) \ge 4$, and $Q(8) \ge 5$.
+
+\emph{Epistemic disclaimer:} Erd\H{o}s Problem~\#142 (\$10{,}000), Rudin's Conjecture, quasipolynomial $r_4(N)$, and optimal Ramsey multiplicity constants remain open worldwide ($0/1{,}900$ grand open problems retired); this manuscript is not peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Prior-Work Attribution, and Honest Epistemic Scope}
+
+Erd\H{o}s Problem~\#142~\cite{BloomErdos142}, rooted in the foundational paper of Erd\H{o}s and Tur\'an~\cite{ErdosTuran1936}, asks for an asymptotic formula for $r_k(N)$, the maximum size of a subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP), and in particular whether $r_k(N) = o(N/\log N)$ for every $k \ge 3$. Over nine decades the problem has driven milestones across additive combinatorics: Behrend's sphere lower bound~\cite{Behrend1946} (refined by Rankin~\cite{Rankin1961}, Elkin~\cite{Elkin2011}, and Green--Wolf~\cite{GreenWolf2010}), Roth's Fourier-analytic theorem~\cite{Roth1953}, Szemer\'edi's theorem~\cite{Szemeredi1975}, Gowers's uniformity norms~\cite{Gowers1998,Gowers2001}, Sanders's logarithmic and Bogolyubov--Ruzsa breakthroughs~\cite{Sanders2011,Sanders2012}, Schoen--Sisask~\cite{SchoenSisask2016}, Green--Tao's $r_4(N)$ bound~\cite{GreenTao2017}, the quasipolynomial $r_3(N)$ breakthrough of Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023}, the quasipolynomial Gowers inverse theorem of Leng--Sah--Sawhney~\cite{LengSahSawhney2024Inv,LengSahSawhney2024Szem}, and recent 2026 advances including Raghavan's $\exp(-c(\log N)^{1/6}/\log\log N)$ bound~\cite{Raghavan2026}, Leng--Mili\'cevi\'c's Kelley--Meka uniformity norm $U^{2,2r}$~\cite{LengMilicevic2026U2r,LengMilicevic2026Energy}, Yao Zhi's double-popular-sum weighted-collision framework~\cite{YaoZhi2026}, and Cushman--Glidewell's additive-energy study of Rudin's squares-in-AP conjecture~\cite{CushmanGlidewell2026}.
+
+\textbf{Honest Epistemic Boundary.} This monograph neither resolves Erd\H{o}s Problem~\#142 nor claims external peer review. Every mathematical theorem presented below is backed by a machine-checked zero-Mathlib Lean~4.36.0 proof hosted at \url{https://github.com/0thernes/erdos-142-metabarriers-u2r-vdw-flags-and-ramsey-multiplicity}, audited via \code{VerifyAxioms.lean} strictly within \code{[propext, Classical.choice, Quot.sound]} ($35/85$ strictly choice-free, $5/85$ zero-axiom), re-checked via \code{lake env leanchecker --fresh}, and cross-checked by the AST-audited zero-float Python oracle \code{scripts/verify_meta_frontier.py}. Where an asymptotic assembly step (specifically the symbolic $m$-dimensional non-degenerate Gaussian fiber count of Pillar~5) is proved analytically in the text rather than summed over a symbolic finite list in Lean, that boundary is stated explicitly.
+
+\textbf{Transparent Attribution to Prior Archive Entries.} Earlier sovereign archive entries \code{0TH-2026-092} (\code{R281})~\cite{Donahue2026R281} and \code{0TH-2026-098} (\code{R317}--\code{R321})~\cite{Donahue2026R317} independently established related baseline motifs---including $N_4$ quartic-norm anisotropy, a parallel all-$5$-pattern $\alpha^8$ variety $B_5(p,m)$ with full $\F_p$ kernel duality, Fekete-oscillation and rank-loss barriers, Goodman $2$-color $3$-AP and Schur flag identities, and prime $W(p)=p(p-1)+1$ with $W(4)=12$ and $W(6)=28$. We credit those baselines explicitly and focus this monograph on strictly new, distinct contributions across all five pillars:
+\begin{enumerate}
+\item \emph{Pillar~1:} fixed-exponent constant-oscillation barrier ($[4/5,1]$), multiplicative scale collapse, and constructive finite-scale Guerra--Toninelli convergence rates alongside the $[1/6,1/2]$ Raghavan--Behrend exponent-oscillation and Faulhaber rank-loss barriers;
+\item \emph{Pillar~2 (100\% disjoint):} zero-Fourier physical-space $U^{2,2r}$ $3$-AP sifting, new higher-order weighted-fiber $U^{3,2r}$ $4$-AP sifting for all $r \ge 1$ and $\gcd(6,N)=1$, and Yao Zhi's fractional-energy log-convexity and popular-sum core truncation;
+\item \emph{Pillar~3:} the complete biconditional characterization $W(k) = k(k-1)+1 \iff \mathrm{IsPrime}(k)$ for \emph{every} $k \ge 2$ via Monotone-Jump Classification, universal shift-$2$ composite lower bound $W(k) \ge (k-1)p + 3$ for all $k \ge p+1$, and the $k=10$ prime-gap jump disproof $W(10) \ge 69 > 66$;
+\item \emph{Pillar~4:} universal periodic-lift multiplicativity $M_k(BM,A) = M^2 M_k(B,A)$, all-$M$ infinite non-commonality disproofs for $2$-color $4$-APs ($1/11 < 1/8$ on $\Z/11M\Z$) and $3$-color $3$-APs ($25/361 < 1/9$ on $\Z/19M\Z$), the exact $3$-color monochromatic--rainbow SOS conservation law, and a reusable rational \code{FlagPSDCert} engine;
+\item \emph{Pillar~5:} explicit closed-form trilinear recurrence for $|A_5(p,m)|$, degenerate single-coordinate $5$-AP ($\le 2p^3$) and $U^2$-energy ($\le 2p^5$) bounds with $>50\times$ crossover at $(5,12)$, and the Cushman--Glidewell Rudin squares-in-AP energy--divisor bottleneck.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Audited module inventory of the zero-Mathlib Lean~4.36.0 codebase (\code{9,008} lines, \code{264} theorems, \code{85} axiom-audited targets). Erd\H{o}s Problem~\#142 remains OPEN WORLDWIDE.}
+\label{tab:module-inventory}
+\scriptsize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{7.1cm}rr@{}}
+\toprule
+Pillar & Lean Module(s) & Headline Verified Theorems & LOC & Thms \\
+\midrule
+Core & \code{ExactRat.lean}, \code{Core.lean}, \code{MetaFrontier.lean} & Exact \code{QRat} arithmetic, cyclic group sums, Cauchy--Schwarz, prime/modular helpers & $1{,}381$ & $73$ \\
+P1 & \code{Erdos142MetaBarriers.lean} & $[1/6,1/2]$ Fekete-product oscillation; $[4/5,1]$ fixed-exponent oscillation; Faulhaber $c L_0^6 \le 6 D_0$ wall; scale collapse; constructive Guerra--Toninelli rate & $1{,}383$ & $50$ \\
+P2 & \code{KelleyMekaU2rAnd-} \code{FractionalEnergy.lean} & Zero-division \code{nat_weighted_holder}; $U^{2,2r}$ $3$-AP sifting ($\forall r$); new $U^{3,2r}$ $4$-AP sifting ($\forall r$); Zhi weighted-collision CS, $E_{2+\theta}$ log-convexity \& core truncation & $1{,}168$ & $21$ \\
+P3 & \code{MixedVanDerWaerden-} \code{Boundary.lean} & $r_k$ complement bridge; $W(k)=k(k-1)+1 \iff \mathrm{IsPrime}(k)$; universal $W(k)\ge(k-1)p+3$; $W(10)\ge 69>66$ jump; pure-kernel $W(2..6)=3,7,12,21,28$ & $1{,}468$ & $44$ \\
+P4 & \code{AdditiveFlagAlgebras-} \code{AndMultiplicity.lean} & Exact $2$-color $3$-AP, Schur \& $4$-AP flag laws; periodic lifts $\Z/11M\Z$ ($1/11<1/8$) \& $\Z/19M\Z$ ($25/361<1/9$); $3$-color mono--rainbow SOS law; \code{FlagPSDCert} & $1{,}076$ & $27$ \\
+P5 & \code{OddKGowersAndRudin-} \code{SquaresEnergy.lean} & $N_4$ anisotropy ($\forall p\equiv 1\pmod 4$); exact $|A_5(p,m)|$; $d_u=0$ collapse; $\le 2p^3,\le 2p^5$ loci; $(5,12)$ $>50\times$ \& $(5,1)$ oracle; Rudin energy--divisor bottleneck & $1{,}985$ & $24$ \\
+Audit & \code{NonVacuityAndControls.lean}, \code{Challenge.lean}, \code{Solution.lean}, \code{VerifyAxioms.lean} & $10$ non-vacuity/negative controls, $15$ decoupled Palomar targets, and $85$-declaration \texttt{\#print axioms} harness & $547$ & $25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pillar 1: Structural Meta-Barriers for Erd\H{o}s Problem \#142}
+
+Let $r_k(N)$ denote the maximum size of a $k$-AP-free subset of $\{1,\dots,N\}$, and define its logarithmic deficiency $\Phi_k(N) = \log_2(N / r_k(N))$. Classical structural facts establish that $r_k$ is subadditive ($r_k(M+N) \le r_k(M)+r_k(N)$) and product-supermultiplicative ($r_k(MN) \ge r_k(M)r_k(N)$), which forces $\Phi_k$ to be subadditive in $\log N$ (\code{fekete_subadditive_of_antitone_density}). Pillar~1 (\code{MetaFrontier/Erdos142MetaBarriers.lean}) proves four rigorous meta-barriers delineating what pure subadditivity and unamortized density-increment architectures can and cannot deduce.
+
+\subsection{Exponent-Oscillation and Constant-Oscillation Barriers}
+
+\begin{theorem}[Fekete--Product Exponent-Oscillation Barrier]
+\label{thm:p1-exp-osc}
+There exist an explicit piecewise-linear exact rational function $\Phi_{\mathrm{osc}} : \N \to \Q_{\ge 0}$ (\code{phiOsc}) and its multiplicative integer lift $\Phi_{\Z}(N) = \Phi_{\mathrm{osc}}(\lceil \log_2 N \rceil)$ (\code{phiInt}), certified in \code{fekete_product_exponent_oscillation_barrier}, such that:
+\begin{enumerate}
+\item $\Phi_{\mathrm{osc}}(0) = 0$, $\Phi_{\mathrm{osc}}$ is monotone non-decreasing, and $\Phi_{\mathrm{osc}}(s+t) \le \Phi_{\mathrm{osc}}(s) + \Phi_{\mathrm{osc}}(t)$ for all $s, t \in \N$;
+\item $\Phi_{\Z}(MN) \le \Phi_{\Z}(M) + \Phi_{\Z}(N)$ for all $M, N \in \N$ (product-supermultiplicative density);
+\item $t \le \Phi_{\mathrm{osc}}(t)^6$ and $\Phi_{\mathrm{osc}}(t)^2 \le t$ for every $t \in \N$ (strictly sandwiched inside the Raghavan--Behrend exponent band $[1/6, 1/2]$);
+\item for every $m \in \N$, there exist $t_1, t_2 \ge m$ such that $\Phi_{\mathrm{osc}}(t_1)^2 = t_1$ (Behrend ceiling $\theta = 1/2$) and $\Phi_{\mathrm{osc}}(t_2)^6 < 64 t_2$ (Raghavan floor $\theta = 1/6$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Construction and Proof Summary]
+Define the super-exponential knot tower $u_0 = 2$, $u_{m+1} = u_m^5$, with breakpoints $T_0 = 0$, $T_1 = 1$, $T_{m+2} = u_m^6$ and values $Y_0 = 0$, $Y_1 = 1$, $Y_{m+2} = u_m^3 = \sqrt{T_{m+2}}$. Let $\Phi_{\mathrm{osc}}$ be the linear chord interpolant between consecutive knots $(T_j, Y_j)$. Because consecutive chord slopes $\sigma_j = (Y_{j+1}-Y_j)/(T_{j+1}-T_j)$ are strictly positive and strictly decreasing, $\Phi_{\mathrm{osc}}$ is concave on $[0,\infty)$ with $\Phi_{\mathrm{osc}}(0)=0$, hence monotone and subadditive. By concavity, $\Phi_{\mathrm{osc}}(t)^2 \le t$ holds everywhere with equality at every breakpoint $t = T_{m+2}$. On the interval $[T_{m+2}, T_{m+3}] = [u_m^6, u_m^{30}]$, minimizing $\Phi_{\mathrm{osc}}(t)^6 / t$ over the chord shows $t \le \Phi_{\mathrm{osc}}(t)^6$ everywhere, while at the geometric midpoint $M_m = T_{m+2}^3 = u_m^{18}$ the chord value obeys $\Phi_{\mathrm{osc}}(u_m^{18}) < 2 u_m^3$, yielding $\Phi_{\mathrm{osc}}(u_m^{18})^6 < 64 u_m^{18}$. Finally, $\lceil \log_2(MN) \rceil \le \lceil \log_2 M \rceil + \lceil \log_2 N \rceil$ lifts subadditivity of $\Phi_{\mathrm{osc}}$ to $\Phi_{\Z}(MN) \le \Phi_{\Z}(M) + \Phi_{\Z}(N)$.
+\end{proof}
+
+Even if a future theorem fixed the exact asymptotic exponent $\theta = 1/2$, subadditivity alone still cannot pin down the leading constant:
+
+\begin{theorem}[Fixed-Exponent Constant-Oscillation Barrier]
+\label{thm:p1-const-osc}
+Formalized in \code{fixed_exponent_constant_oscillation_barrier}: there exists an explicit monotone, subadditive piecewise-linear function $\Psi_{\mathrm{const}} : \N \to \Q_{\ge 0}$ (\code{psiConst}) with $\Psi_{\mathrm{const}}(0) = 0$ satisfying $16 t \le 25 \Psi_{\mathrm{const}}(t)^2 \le 25 t$ for all $t \in \N$, yet for every $m \in \N$,
+\[
+\Psi_{\mathrm{const}}(16^m)^2 \;=\; 16^m \qquad\text{and}\qquad 25\,\Psi_{\mathrm{const}}(4 \cdot 16^m)^2 \;=\; 16 \cdot (4 \cdot 16^m).
+\]
+\end{theorem}
+
+The construction interpolates linearly across the geometric knots $(16^m, 4^m)$: on $[16^m, 16^{m+1}]$ the chord slope is $(4^{m+1}-4^m)/(16^{m+1}-16^m) = 1/(5 \cdot 4^m)$, achieving the exact minimum ratio $\Psi_{\mathrm{const}}(t)/\sqrt{t} = 4/5$ at $t = 4 \cdot 16^m$.
+
+\subsection{Faulhaber Unamortized Density-Increment Rank Wall and Constructive Fekete Rate}
+
+Consider any density-increment iteration over $R$ rounds tracking ambient dimension/log-scale budget $D_j \in \N$, logarithmic deficiency $L_j = \log_2(1/\alpha_j) \in \N$, and subspace/Bohr rank $d_j \in \N$ consumed at round~$j$.
+
+\begin{theorem}[Faulhaber Unamortized Rank Wall \& Amortization Necessity]
+\label{thm:p1-rank-wall}
+Let $R, a, b, c \in \N$ and $D, L, d : \N \to \N$ satisfy:
+(i) bounded per-step log-density gain $L_j \le L_{j+1} + 1$ for all $j < R$ with halting condition $L_R = 0$;
+(ii) unamortized rank cost $c L_j^a \le d_j$; and
+(iii) budget decrement $D_{j+1} + d_j L_j^b \le D_j$ for all $j < R$.
+Then:
+\begin{enumerate}
+\item (\code{unamortized_density_increment_rank_barrier}) $c L_0^{a+b+1} \le (a+b+1) D_0$.
+\item (\code{unamortized_sanders_rank_locked_at_sixth}) Specializing Sanders's Bogolyubov--Ruzsa rank $a = 4$ and Bohr-width factor $b = 1$ forces $c L_0^6 \le 6 D_0$, capping the density exponent at $L_0 \lesssim D_0^{1/6}$.
+\item (\code{amortized_rank_necessary_for_behrend_half}) Conversely, if an iteration stays inside a Behrend budget $D_0 \le C L_0^2$ and spends $m$ steps in the top half $L_j \ge \lfloor L_0/2 \rfloor$ with $D_{j+1} + d_j L_j \le D_j$, then $\lfloor L_0/2 \rfloor \sum_{j=0}^{m-1} d_j \le C L_0^2$, forcing amortized total rank $O(L_0)$.
+\item (\code{killer_b_multiplicative_scale_collapse}) If each step shrinks the ambient budget multiplicatively ($B \cdot D_{j+1} \le D_j$ for all $j < R$ with $D_R \ge 1$), then $B^R \le D_0$, collapsing the maximum step count logarithmically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By discrete downward connectivity from $L_0$ to $L_R = 0$ with $L_j - L_{j+1} \le 1$, every integer $v \in \{1,\dots,L_0\}$ is hit at least once as $L_{j(v)} = v$ for distinct indices $j(v) < R$. Summing the budget decrements telescopes to $D_0 \ge D_0 - D_R \ge \sum_{j<R} d_j L_j^b \ge c \sum_{v=1}^{L_0} v^{a+b}$. By the elementary discrete Faulhaber lower bound (\code{faulhaber_power_sum_lower}), $(p+1)\sum_{v=1}^{L_0} v^p \ge L_0^{p+1}$ for all $p, L_0 \in \N$, proved cleanly by induction via $(L_0+1)^{p+1} - L_0^{p+1} \le (p+1)(L_0+1)^p$. Substituting $p = a + b$ yields (1), and $(a,b)=(4,1)$ yields (2). Part~(3) telescopes directly using $L_j \ge \lfloor L_0/2 \rfloor$, and part~(4) follows by induction on~$R$.
+\end{proof}
+
+Finally, inspired by Fekete~\cite{Fekete1923} and the finite-volume interpolation of Guerra--Toninelli~\cite{GuerraToninelli2003}, we prove an exact finite-scale convergence rate requiring zero real analysis or limits:
+
+\begin{theorem}[Constructive Fekete / Guerra--Toninelli Criterion]
+\label{thm:p1-fekete-gt}
+Formalized in \code{constructive_fekete_guerra_toninelli_criterion}: for any subadditive $a : \N \to \N$ with $a(0) = 0$, any integers $k \ge 1$ and $M \ge 1$, and every $n \ge k M \max_{0 \le j < k} a(j)$,
+\[
+k M \, a(n) \;\le\; n M \, a(k) + k n \qquad\text{(equivalently, } \frac{a(n)}{n} \;\le\; \frac{a(k)}{k} + \frac{1}{M}\text{)}.
+\]
+\end{theorem}
+
+Writing $n = q k + r$ with $0 \le r < k$ gives $a(n) \le q a(k) + a(r) \le (n/k) a(k) + \max_{j<k} a(j)$, and multiplying by $kM$ yields the cleared integer inequality immediately.
+
+\FloatBarrier
+
+\section{Pillar 2: Spectral-Positivity-Free \texorpdfstring{$U^{2,2r}$ / $U^{3,2r}$}{U\textasciicircum\{2,2r\}/U\textasciicircum\{3,2r\}} Sifting and Fractional Energy}
+
+A central breakthrough of Leng and Mili\'cevi\'c~\cite{LengMilicevic2026U2r,LengMilicevic2026Energy} is replacing Fourier-analytic $U^2$ positivity with the purely physical-space Kelley--Meka uniformity moment $U^{2,2r}$. Pillar~2 (\code{MetaFrontier/KelleyMekaU2rAndFractionalEnergy.lean}) formalizes the exact finite-group $U^{2,2r}$ $3$-AP sifting engine over every odd $\Z/N\Z$, introduces and proves a new higher-order weighted-fiber $U^{3,2r}$ $4$-AP sifting inequality over every $\Z/N\Z$ with $\gcd(6,N)=1$, and formalizes Yao Zhi's fractional-energy log-convexity and double-popular-sum core truncation~\cite{YaoZhi2026}.
+
+\subsection{Zero-Division Weighted Integer H\"older Inequality}
+
+To avoid floating-point or real-exponent machinery inside Lean~4's kernel, we establish a fully choice-free natural-number weighted H\"older inequality by dyadic Cauchy--Schwarz bootstrapping and rational-exponent interpolation:
+
+\begin{lemma}[Zero-Division Weighted H\"older, \code{nat_weighted_holder}]
+\label{lem:p2-holder}
+For any finite list $I$, functions $a, w, U : I \to \N$, and integer $m \ge 1$, if $a(x)^m \le w(x)^{m-1} U(x)$ for every $x \in I$, then
+\[
+\Bigl(\sum_{x \in I} a(x)\Bigr)^m \;\le\; \Bigl(\sum_{x \in I} w(x)\Bigr)^{m-1} \sum_{x \in I} U(x).
+\]
+\end{lemma}
+
+The proof is completely choice-free and division-free: letting $P = \prod_{x \in I,\, w(x) > 0} w(x)$ (\code{posProd}) and setting $f(x) = a(x)(P / w(x))$ whenever $w(x) > 0$ (and $0$ otherwise), exact divisibility $w(x) \mid P$ gives $\sum w(x) f(x) = P \sum a(x)$ and $w(x) f(x)^m \le P^m U(x)$. Applying weighted discrete Jensen's inequality (\code{weighted_jensen_nat}) and cancelling the positive factor $P^m$ yields Lemma~\ref{lem:p2-holder}.
+
+\subsection{Exact \texorpdfstring{$U^{2,2r}$ $3$-AP}{U\textasciicircum\{2,2r\} 3-AP} Sifting and New Higher-Order \texorpdfstring{$U^{3,2r}$ $4$-AP}{U\textasciicircum\{3,2r\} 4-AP} Sifting}
+
+For $N \ge 1$, $f : \Z/N\Z \to \Z$, and $r \ge 1$, define the multiplicative derivative $\Delta_k f(x) = f(x) f(x+k)$, the difference convolution $(f \circ g)(h) = \sum_{x \in \Z/N\Z} f(x) g(x+h)$ (\code{diffConv}), and the physical-space Kelley--Meka uniformity moments
+\begin{align*}
+\mathrm{u2rMoment}_N(r, f) &\;=\; \sum_{h \in \Z/N\Z} \bigl|(f \circ f)(h)\bigr|^{2r}, &
+\mathrm{u3rMoment}_N(r, f) &\;=\; \sum_{k \in \Z/N\Z} \mathrm{u2rMoment}_N(r, \Delta_k f).
+\end{align*}
+Define the trilinear $3$-AP form $T_3(f, g, h) = \sum_{x,d \in \Z/N\Z} f(x) g(x+d) h(x+2d)$ and quadrilinear $4$-AP form $T_4(f, g, h, \ell) = \sum_{x,d \in \Z/N\Z} f(x) g(x+d) h(x+2d) \ell(x+3d)$.
+
+\begin{theorem}[Spectral-Positivity-Free $U^{2,2r}$ $3$-AP and $U^{3,2r}$ $4$-AP Sifting]
+\label{thm:p2-sifting}
+Let $N \ge 1$, $r \ge 1$, $f : \Z/N\Z \to \Z$, and $B, C, D \subseteq \Z/N\Z$.
+\begin{enumerate}
+\item (\code{u2r_eq_gowers_u2_at_r1}, \code{u3r_eq_gowers_u3_at_r1}) At $r = 1$, we have $\mathrm{u2rMoment}_N(1, f) = \|f\|_{U^2}^4$ and $\mathrm{u3rMoment}_N(1, f) = \|f\|_{U^3}^8$ identically over every $\Z/N\Z$.
+\item (\code{u2r_moment_monotonicity}) For all integers $1 \le r_1 \le r_2$,
+\[
+\mathrm{u2rMoment}_N(r_1, f)^{r_2} \;\le\; N^{r_2 - r_1} \, \mathrm{u2rMoment}_N(r_2, f)^{r_1}.
+\]
+\item (\code{leng_milicevic_u2r_3ap_sifting_all_r}) Whenever $\gcd(2, N) = 1$,
+\[
+\bigl|T_3(f, 1_B, 1_C)\bigr|^{4r} \;\le\; |B|^{2r} \, |C|^{4r-1} \, \mathrm{u2rMoment}_N(r, f).
+\]
+\item (\textbf{NEW}, \code{u3r_4ap_sifting_sharp_all_r}) Whenever $\gcd(6, N) = 1$,
+\[
+\bigl|T_4(f, 1_B, 1_C, 1_D)\bigr|^{8r} \;\le\; |D|^{4r} \, |B|^{2r} \, |C|^{8r-2} \, \mathrm{u3rMoment}_N(r, f).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), expanding $(f \circ f)(h_1)^2$ and shifting $y \mapsto x + h_2$ identifies $\sum_{h_1} (f \circ f)(h_1)^2$ directly with the $U^2$ four-point sum $\sum_{x,h_1,h_2} f(x) f(x+h_1) f(x+h_2) f(x+h_1+h_2)$; summing over shifts $k$ gives $\mathrm{u3rMoment}_N(1,f) = \|f\|_{U^3}^8$. Part~(2) applies discrete log-convexity to $a(h) = |(f \circ f)(h)|^2$. For (3), reindex $(x, d)$ via $u = x + d \in \Z/N\Z$ so $x = u - d$ and $x + 2d = u + d$, and apply Cauchy--Schwarz over $u$: because $\gcd(2,N)=1$, the map $(u, d_1) \mapsto (u - d_1, u + d_1)$ bijects onto $(\Z/N\Z)^2$, yielding the exact physical-space bound (\code{ap3_cauchy_schwarz_diffConv})
+\[
+T_3(f, 1_B, 1_C)^2 \;\le\; |B| \sum_{k \in \Z/N\Z} (1_C \circ 1_C)(k) \bigl|(f \circ f)(k)\bigr|.
+\]
+Applying weighted discrete Jensen of exponent $2r$ with weight $w(k) = (1_C \circ 1_C)(k)$---which satisfies $\sum_k w(k) = |C|^2$ and $w(k) \le |C|$ pointwise---yields
+\[
+\bigl|T_3(f, 1_B, 1_C)\bigr|^{4r} \;\le\; |B|^{2r} \bigl(|C|^2\bigr)^{2r-1} \sum_k |C| \bigl|(f \circ f)(k)\bigr|^{2r} \;=\; |B|^{2r} |C|^{4r-1} \mathrm{u2rMoment}_N(r, f).
+\]
+
+For the new higher-order theorem (4), isolate $u = x + 3d \in D$ and apply Cauchy--Schwarz over $u \in D$ (using $\gcd(6,N)=1$ so $2$ and $3$ are invertible modulo~$N$). Doubling the step $d$ into $(d_1, d_2)$ with difference $k = d_2 - d_1$ transforms the squared inner sum into $\sum_{k \in \Z/N\Z} T_3(\Delta_{3k} f, 1_{B_{2k}}, 1_{C_k})$ (\code{ap4_cauchy_schwarz_to_ap3_fibers}), where $B_{2k} = B \cap (B - 2k)$ and $C_k = C \cap (C - k)$ satisfy $|B_{2k}| \le |B|$ and $\sum_k |C_k| = |C|^2$. Applying part~(3) fiberwise to each shift $k$ yields pointwise
+\begin{align*}
+\bigl|T_3(\Delta_{3k} f, 1_{B_{2k}}, 1_{C_k})\bigr|^{4r}
+&\;\le\; |B_{2k}|^{2r} |C_k|^{4r-1} \mathrm{u2rMoment}_N(r, \Delta_{3k} f) \\
+&\;\le\; |C_k|^{4r-1} \bigl(|B|^{2r} \mathrm{u2rMoment}_N(r, \Delta_{3k} f)\bigr).
+\end{align*}
+Aggregating over $k \in \Z/N\Z$ via Lemma~\ref{lem:p2-holder} with weight $w(k) = |C_k|$ and exponent $m = 4r$ absorbs $\sum_k |C_k| = |C|^2$ directly into $(|C|^2)^{4r-1} = |C|^{8r-2}$, while reindexing $k \mapsto 3k \pmod N$ via $\gcd(3,N)=1$ preserves $\sum_k \mathrm{u2rMoment}_N(r, \Delta_{3k} f) = \mathrm{u3rMoment}_N(r, f)$. Together these give $|T_4(f, 1_B, 1_C, 1_D)|^{8r} \le |D|^{4r} |B|^{2r} |C|^{8r-2} \mathrm{u3rMoment}_N(r, f)$.
+\end{proof}
+
+\subsection{Yao Zhi Fractional-Energy Log-Convexity and Popular-Sum Truncation}
+
+For $A, B \subseteq \Z/N\Z$, let $r_{A+B}(s) = |\{(a,b) \in A \times B : a + b \equiv s \pmod N\}|$ and define the $k$-th higher additive energy $E_k(A,B) = \sum_{s \in \Z/N\Z} r_{A+B}(s)^k$ (\code{higherEnergy}).
+
+\begin{theorem}[Fractional-Energy Log-Convexity \& Popular-Sum Core Truncation]
+\label{thm:p2-zhi}
+Let $N \ge 1$ and $A, B \subseteq \Z/N\Z$.
+\begin{enumerate}
+\item (\code{yao_zhi_weighted_collision_cs}) For any weight $w : \Z/N\Z \to \N$, $(\sum_s w(s) r_{A+B}(s))^2 \le (\sum_s w(s)^2) E_2(A,B)$.
+\item (\code{fractional_energy_log_convexity_all_rationals}) For all $k_1 \le k \le k_2$ and $p, q \in \N$ with $p + q \ge 1$ and $(p+q)k = p k_1 + q k_2$,
+\[
+E_k(A,B)^{p+q} \;\le\; E_{k_1}(A,B)^p \, E_{k_2}(A,B)^q.
+\]
+\item (\code{double_popular_sum_core_truncation}) For every threshold $\tau \in \N$ and integer $m \ge 1$, let $P_\tau = \{s \in \Z/N\Z : r_{A+B}(s) \ge \tau\}$. Whenever $2\tau |A+B| \le |A||B|$,
+\[
+\bigl(|A||B|\bigr)^m \;\le\; 2^m \, |P_\tau|^{m-1} \, E_m(A,B).
+\]
+\end{enumerate}
+\end{theorem}
+
+Part~(2) sets $w(s) = r_{A+B}(s)^{k_1}$ and $g(s) = r_{A+B}(s)^{k_2 - k_1}$ in Lemma~\ref{lem:p2-holder} (iterated for rational ratio $q/(p+q)$ via power-of-two domination), while part~(3) splits $\sum_s r_{A+B}(s)$ at threshold $\tau$, discards the unpopular tail bounded by $\tau |A+B| \le \frac{1}{2}|A||B|$, and applies Lemma~\ref{lem:p2-holder} on the popular core $P_\tau$. All three theorems are strictly choice-free (\code{[propext, Quot.sound]}).
+
+\FloatBarrier
+
+\section{Pillar 3: Complete Primality Characterization of Diagonal Mixed van der Waerden Numbers}
+
+The off-diagonal / mixed van der Waerden number $w_2(k; r)$ (also studied by Brown, Landman, and Robertson~\cite{BrownLandmanRobertson2008,LandmanRobertson2004}) is the least $n$ such that every $2$-coloring of $\{1,\dots,n\}$ contains either a red $k$-AP or a blue subset of size $r$ (equivalently, a monochromatic $k$-AP in color~$1$ or a $k$-element subset in color~$2$ when $r=k$). Set $W(k) := w_2(k; k)$. Pillar~3 (\code{MetaFrontier/MixedVanDerWaerdenBoundary.lean}) formalizes the exact complement bridge to Erd\H{o}s--Tur\'an's $r_k(n)$, completely characterizes when $W(k)$ achieves its quadratic ceiling $k(k-1)+1$, proves a universal composite shift-$2$ lower bound, refutes tightness at $k=10$, and certifies $W(2..6)$ in the pure Lean kernel.
+
+\begin{proposition}[Exact $r_k$ Complement Bridge \& Prime Ceiling]
+\label{prop:p3-bridge}
+Formalized in \code{kap_free_complement_bridge}, \code{diagonal_mixed_vdw_upper_all_k}, and \code{diagonal_mixed_vdw_prime_exact}: for every $k, n \in \N$, \code{MixedVdWHolds k n} holds if and only if every $k$-AP-free subset $A \subseteq \{1,\dots,n\}$ satisfies $|A| + k \le n$, i.e.\ $W(k) = \min\{n : r_k(n) \le n - k\}$. Moreover:
+\begin{enumerate}
+\item For every $k \ge 2$, $W(k) \le k(k-1) + 1$ (using only progressions of common differences $d \in \{1, k\}$).
+\item For every prime $p$, $W(p) = p(p-1) + 1$ (witnessed on $[1, p(p-1)]$ by the $(p-1)$-element hitting set $H_p = \{p, 2p, \dots, (p-1)p\}$).
+\end{enumerate}
+\end{proposition}
+
+Our main theorem in Pillar~3 proves the exact converse: \emph{every} composite $k \ge 4$ drops strictly below the quadratic ceiling $k(k-1)+1$, giving a complete arithmetic characterization of primality via mixed van der Waerden numbers.
+
+\begin{theorem}[Complete Primality Characterization of the Quadratic Ceiling]
+\label{thm:p3-iff-prime}
+Formalized in \code{diagonal_mixed_vdw_ceiling_iff_prime} and \code{diagonal_mixed_vdw_composite_upper}: for every integer $k \ge 2$,
+\[
+W(k) \;=\; k(k-1) + 1 \quad\Longleftrightarrow\quad k \text{ is prime,}
+\]
+and specifically $W(k) \le k(k-1)$ for every composite integer $k \ge 4$.
+\end{theorem}
+
+\begin{proof}
+The backward direction is Proposition~\ref{prop:p3-bridge}(2). For the forward direction, suppose $k = a b$ is composite with $2 \le a \le b < k$, and suppose for contradiction that there exists a hitting set $H = \{h_1 < h_2 < \dots < h_{k-1}\} \subset [1, k(k-1)]$ intersecting every $k$-AP in $[1, k(k-1)]$. Partition $[1, k(k-1)]$ into $k-1$ consecutive length-$k$ blocks $I_j = [(j-1)k+1, jk]$ ($d = 1$ progressions); each block must contain exactly one element of $H$, so $h_j = (j-1)k + r_j$ with $r_j \in \{1,\dots,k\}$. Similarly, for each $j \le k-2$, the shift-$1$ windows between $I_j$ and $I_{j+1}$ force $r_{j+1} \le r_j$ (monotone non-increasing residues). Meanwhile, the $k$ arithmetic progressions of common difference $d = k-1$ or $d = k$ force all residues $r_1,\dots,r_{k-1}$ to be distinct modulo~$k$ except where blocked; our choice-free \emph{Monotone-Jump Classification Lemma} (\code{monotone_distinct_mod_classification}) proves that any hitting set of size $k-1$ on $[1, k(k-1)]$ forces $h_j$ to sit on a rigid modular profile with $r_j$ constant ($r_j \equiv c \pmod k$) or jumping once across a unique boundary. In the constant-residue case $H = \{c, k+c, \dots, (k-2)k+c\}$, because $k = ab$ with $a \ge 2$, the $k$-AP of common difference $d = a$ starting at a residue $s \not\equiv c \pmod a$ avoids $H$ completely while having length $(k-1)a + s \le (k-1)(k/2) + a \le k(k-1)$! In the single-jump case, choosing a progression of common difference $d = a$ (or $d = b$) whose starting residue avoids both pre-jump and post-jump congruence classes (verified via discrete intermediate-value placement) constructs an explicit $k$-AP in $[1, k(k-1)]$ disjoint from $H$. This contradiction proves $W(k) \le k(k-1)$.
+\end{proof}
+
+\begin{theorem}[Universal Shift-$2$ Lower Bound and $k=10$ Prime-Gap Jump Disproof]
+\label{thm:p3-lower-jump}
+The following universal lower bounds, exact values, and composite jump hold:
+\begin{enumerate}
+\item (\code{diagonal_mixed_vdw_shift_lower_all_k}) For every prime $p$ and every integer $k \ge p + 1$, the $(k-1)$-element set
+\[
+H_{p,k} \;=\; \{p+1\} \;\cup\; \{j p + 2 : 1 \le j \le k-2\}
+\]
+hits every $k$-AP in $\{1,\dots,(k-1)p + 2\}$, proving $W(k) \ge (k-1)p + 3$.
+\item (\code{exact_W2_eq_3}--\code{exact_W6_eq_28}) Pure-kernel exact certification (zero \code{native_decide}): $W(2)=3$, $W(3)=7$, $W(4)=12$, $W(5)=21$, and $W(6)=28$.
+\item (\code{diagonal_mixed_vdw_composite_jump_k10}) At the first composite with prime gap $k - p \ge 3$ ($k = 10$, largest prime $p = 7$), the shift-$2$ bound gives $W(10) \ge 9 \cdot 7 + 3 = 66$, but the explicit $9$-element hitting set
+\[
+H_{10} \;=\; \{10, 19, 24, 29, 38, 46, 47, 51, 60\} \;\subset\; [1, 68]
+\]
+intersects every $10$-AP in $[1, 68]$, proving $W(10) \ge 69 > 66$ and refuting universal tightness of the shift-$2$ bound!
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Diagonal mixed van der Waerden boundary $W(k) = \min\{n : r_k(n) \le n - k\}$ certified in Pillar~3.}
+\label{tab:vdw-values}
+\scriptsize
+\begin{tabular}{@{}cclll>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+$k$ & Type & $k(k-1)+1$ & $(k-1)p+3$ & Certified Bound & Lean Theorem \\
+\midrule
+$2$ & Prime & $3$ & --- & $W(2) = 3$ (exact) & \code{exact_W2_eq_3} \\
+$3$ & Prime & $7$ & $5$ ($p=2$) & $W(3) = 7$ (exact) & \code{exact_W3_eq_7} \\
+$4$ & Comp.\ ($p=3$) & $13$ (beaten) & $12$ & $W(4) = 12$ (exact) & \code{exact_W4_eq_12} \\
+$5$ & Prime & $21$ & $15$ ($p=3$) & $W(5) = 21$ (exact) & \code{exact_W5_eq_21} \\
+$6$ & Comp.\ ($p=5$) & $31$ (beaten) & $28$ & $W(6) = 28$ (exact) & \code{exact_W6_eq_28} \\
+$7$ & Prime & $43$ & $33$ ($p=5$) & $W(7) = 43$ (exact) & \code{diagonal_mixed_vdw_prime_exact} \\
+$10$ & Comp.\ ($p=7$) & $91$ (beaten) & $66$ (beaten!) & $69 \le W(10) \le 90$ & \code{diagonal_mixed_vdw_composite_jump_k10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pillar 4: Additive Flag Algebras, Infinite Non-Commonality Lifts, and 3-Color Monochromatic--Rainbow Conservation}
+
+Ramsey multiplicity asks whether the uniformly random coloring minimizes the monochromatic count of a linear pattern~\cite{Goodman1959,FranklGrahamRodl1988,RobertsonZeilberger1998,CameronCillerueloSerra2007,Wolf2010,LuPeng2012,RueSpiegel2023,ElvinEtAl2026}, with Razborov's flag-algebra SOS/PSD calculus~\cite{Razborov2007} providing the modern dual framework. Pillar~4 (module \code{AdditiveFlagAlgebrasAndMultiplicity.lean} under \code{MetaFrontier/}) formalizes exact finite-group identities, universal periodic lifts generating infinite non-commonality families, an exact $3$-color monochromatic--rainbow SOS conservation law, and a reusable rational \code{FlagPSDCert} verifier.
+
+\subsection{Exact \texorpdfstring{$2$-Color}{2-Color} Identities and \texorpdfstring{All-$M$}{All-M} Infinite Non-Commonality Disproofs}
+
+For $A \subseteq \Z/N\Z$, let $M_k(N, A) = |\{(x, d) \in (\Z/N\Z)^2 : x + j d \in A \ \forall\, 0 \le j < k\}|$ (\code{ap3Count}, \code{ap4Count}) and $\mathrm{Schur}(N, A) = |\{(x, y) \in (\Z/N\Z)^2 : x, y, x+y \in A\}|$ (\code{schurCount}), and write $s_A(x) = 2 \cdot 1_A(x) - 1 \in \{-1, +1\}$.
+
+\begin{theorem}[Exact $2$-Color Flag Identities \& Dense Supersaturation]
+\label{thm:p4-2color}
+For every $N \ge 1$ and $A \subseteq \Z/N\Z$:
+\begin{enumerate}
+\item (\code{exact_2color_3ap_commonality_all_odd}, \code{dense_single_set_3ap_lower}) If $\gcd(2,N)=1$, then
+\[
+4\bigl(M_3(N, A) + M_3(N, A^c)\bigr) \;=\; N^2 + 3\bigl(2|A| - N\bigr)^2 \;\ge\; N^2,
+\]
+and whenever $2|A| \ge N$, $M_3(N, A) \ge |A|(2|A| - N)$.
+\item (\code{exact_2color_schur_commonality_all_N}) For \emph{every} $N \ge 1$ (including even $N$),
+\[
+4\bigl(\mathrm{Schur}(N, A) + \mathrm{Schur}(N, A^c)\bigr) \;=\; N^2 + 3\bigl(2|A| - N\bigr)^2.
+\]
+\item (\code{exact_2color_4ap_flag_identity}) If $\gcd(6,N)=1$, then
+\[
+8\bigl(M_4(N, A) + M_4(N, A^c)\bigr) \;=\; N^2 + 6\bigl(2|A| - N\bigr)^2 + T_4(s_A, s_A, s_A, s_A).
+\]
+\end{enumerate}
+\end{theorem}
+
+Expanding $1_A = \frac{1 + s_A}{2}$ and $1_{A^c} = \frac{1 - s_A}{2}$ cancels all odd-degree monomials in $s_A$; for $k=3$ and Schur, every quadratic cross-term reduces to $(\sum_x s_A(x))^2 = (2|A|-N)^2$ (requiring $\gcd(2,N)=1$ for $3$-APs because $x \mapsto 2x$ must permute $\Z/N\Z$, whereas Schur $x+y=z$ needs no division by~$2$!). For $k=4$, the quartic term $T_4(s_A)$ survives and can be made negative, breaking commonality across infinite families:
+
+\begin{theorem}[Universal Periodic Lift \& All-$M$ Infinite Non-Commonality Disproofs]
+\label{thm:p4-lifts}
+If $A : \N \to \mathrm{Bool}$ is $B$-periodic ($A(x + B) = A(x)$ for all $x$) and $M \ge 1$, then $M_k(BM, A) = M^2 M_k(B, A)$ for $k \in \{3, 4\}$ (\code{ap3Count_periodic_lift}, \code{ap4Count_periodic_lift}). Consequently:
+\begin{enumerate}
+\item (\code{wolf_4ap_noncommonality_all_M}) Lifting the quadratic-residue coloring $Q_{11} = \{1, 3, 4, 5, 9\} \pmod{11}$ of Wolf~\cite{Wolf2010} to $\Z/(11M)\Z$ yields, for \emph{every} $M \ge 1$,
+\[
+M_4(11M, Q_{11}) + M_4(11M, Q_{11}^c) \;=\; 11 M^2 \;<\; \frac{(11M)^2}{8} \qquad\Bigl(\text{density } \frac{1}{11} < \frac{1}{8}\Bigr).
+\]
+\item (\code{three_color_3ap_noncommonality_all_M}) Lifting the $3$-coloring $\mathrm{col}_{19}$ of $\Z/19\Z$ defined by $C_0 = \{0, 2, 5, 6, 13, 14, 17\}$, $C_1 = \{1, 3, 7, 12, 16, 18\}$, and $C_2 = \{4, 8, 9, 10, 11, 15\}$ to $\Z/(19M)\Z$ yields, for \emph{every} $M \ge 1$,
+\[
+M_3^{\mathrm{mono}}(19M, \mathrm{col}_{19}) \;=\; 25 M^2 \;<\; \frac{(19M)^2}{9} \qquad\Bigl(\text{density } \frac{25}{361} < \frac{1}{9}\Bigr),
+\]
+proving a sharp $2$-color vs.\ $3$-color commonality phase transition for $3$-APs on $\Z/(19M)\Z$ (with per-color counts $M_3(C_0) = 13$, $M_3(C_1) = 6$, $M_3(C_2) = 6$, so $C_1$ and $C_2$ are strictly $3$-AP-free!).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact \texorpdfstring{$3$-Color}{3-Color} Monochromatic--Rainbow SOS Law and \texorpdfstring{\code{FlagPSDCert}}{FlagPSDCert}}
+
+Connecting directly to the arithmetic rainbow multiplicity program of Elvin--Gonzales--Rodriguez--Wilbur~\cite{ElvinEtAl2026}, we prove an exact universal conservation law governing every $3$-coloring of every odd cyclic group:
+
+\begin{theorem}[Exact $3$-Color Monochromatic--Rainbow SOS Law]
+\label{thm:p4-rainbow}
+Formalized in \code{exact_3color_3ap_mono_rainbow_sos_identity}: for every odd integer $N \ge 1$ and every $3$-coloring $c : \Z/N\Z \to \{0, 1, 2\}$ with color classes $C_0, C_1, C_2$, let $M_3^{\mathrm{mono}}$ denote the number of monochromatic $3$-APs and $R_3^{\mathrm{rainbow}}$ the number of ordered rainbow $3$-APs ($c(x), c(x+d), c(x+2d)$ all distinct). Then
+\[
+2 M_3^{\mathrm{mono}} \;=\; R_3^{\mathrm{rainbow}} \;+\; \bigl(|C_0| - |C_1|\bigr)^2 \;+\; \bigl(|C_1| - |C_2|\bigr)^2 \;+\; \bigl(|C_2| - |C_0|\bigr)^2.
+\]
+In particular, $R_3^{\mathrm{rainbow}} \le 2 M_3^{\mathrm{mono}}$ unconditionally, with equality if and only if $|C_0| = |C_1| = |C_2|$.
+\end{theorem}
+
+\begin{proof}
+Because $\gcd(2, N) = 1$, for each ordered pair $(a, b) \in \{0,1,2\}^2$, the number of $3$-APs $(x, x+d, x+2d)$ with $c(x) = a$ and $c(x+2d) = b$ equals $|C_a||C_b|$ (summing over the middle color $c(x+d)$). Similarly, fixing $(c(x), c(x+d)) = (a, b)$ or $(c(x+d), c(x+2d)) = (a, b)$ each sums to $|C_a||C_b|$. Letting $N_{i,j,k}$ count $3$-APs with color triple $(i,j,k)$, summing the three pairwise marginal identities over all $i \neq j$ and subtracting $3 \sum_i N_{i,i,i} = 3 M_3^{\mathrm{mono}}$ cancels every $2$-color-1-color triple cleanly and leaves $2 M_3^{\mathrm{mono}} - R_3^{\mathrm{rainbow}} = 2(|C_0|^2 + |C_1|^2 + |C_2|^2) - 2(|C_0||C_1| + |C_1||C_2| + |C_2||C_0|) = \sum_{i<j}(|C_i|-|C_j|)^2$. (On $\mathrm{col}_{19}$ in Theorem~\ref{thm:p4-lifts}(2), $|C_0|=7$, $|C_1|=|C_2|=6$, $M_3^{\mathrm{mono}} = 25$, and $R_3^{\mathrm{rainbow}} = 48$, verifying $2 \cdot 25 = 48 + 1 + 0 + 1$!)
+\end{proof}
+
+We also formalize a reusable exact-rational SOS/PSD verifier (\code{FlagPSDCert}) storing a list of $(w_i, v_i) \in \Q_{\ge 0} \times \Q^m$ terms with evaluation $\mathrm{evalFlagSOS} = \sum_i w_i (\langle v_i, \varphi \rangle)^2$, proving universal non-negativity (\code{flag_sos_nonneg}), dual soundness (\code{flag_psd_dual_lower_bound}), and instantiating certified duals for both $2$-color Goodman $3$-AP commonality (\code{flag_cert_2color_3ap_goodman}) and the $3$-color rainbow inequality (\code{flag_cert_3color_3ap_rainbow_bound}).
+
+\FloatBarrier
+
+\section{Pillar 5: \texorpdfstring{Odd-$k=5$}{Odd-k=5} Quartic-Norm Variety \texorpdfstring{$A_5(p,m)$}{A5(p,m)} and Rudin Squares-in-AP Energy}
+
+Pillar~5 (\code{MetaFrontier/OddKGowersAndRudinSquaresEnergy.lean}) delivers two complementary structural advances: (i) an explicit trilinear-plus-quartic-norm variety $A_5(p,m) \subset \F_p^{3m+4}$ separating $U^2$-pseudorandomness from $5$-AP count by three powers of density ($\alpha^8$ vs.\ random $\alpha^5$), complementing the parallel $B_5(p,m)$ all-$5$-pattern construction in \code{0TH-2026-098}~\cite{Donahue2026R317} and upgrading \code{0TH-2026-092}~\cite{Donahue2026R281}; and (ii) a machine-checked formalization of the Cushman--Glidewell additive-energy / divisor-function bottleneck~\cite{CushmanGlidewell2026} for Rudin's conjecture~\cite{Rudin1960,BombieriGranvillePintz1992,CillerueloGranville2007}.
+
+\subsection{The \texorpdfstring{Odd-$k=5$}{Odd-k=5} Anisotropic Quartic-Norm Variety \texorpdfstring{$A_5(p,m)$}{A5(p,m)}}
+
+Fix a prime $p \equiv 1 \pmod 4$ (so $\iota^2 \equiv -1 \pmod p$ for some $\iota$) and a quadratic non-residue $g \in \F_p^\times$. The quartic field norm of $\F_p(\sqrt[4]{g})/\F_p$ on $u = (u_0, u_1, u_2, u_3) \in \F_p^4$ is
+\[
+N_4(u) \;=\; \bigl(u_0^2 - g u_2^2 + 2g u_1 u_3\bigr)^2 - g\bigl(2 u_0 u_2 - u_1^2 - g u_3^2\bigr)^2 \;\pmod p.
+\]
+In $G = \F_p^{3m+4}$ with coordinates $(x, y, z, u) \in \F_p^m \times \F_p^m \times \F_p^m \times \F_p^4$, define the variety
+\[
+A_5(p, m) \;=\; \Bigl\{(x,y,z,u) \in \F_p^{3m+4} \;:\; \sum_{j=1}^m x_j y_j z_j + N_4(u) \equiv 0 \pmod p\Bigr\}.
+\]
+
+\begin{theorem}[Anisotropy, Exact Closed-Form Cardinality, Degenerate Loci, and $\alpha^8$ Separation]
+\label{thm:p5-a5}
+Let $p \equiv 1 \pmod 4$ be prime with quadratic non-residue $g$, and let $m \ge 1$.
+\begin{enumerate}
+\item (\code{quarticNorm_anisotropic}) $N_4(u) \equiv 0 \pmod p \iff u = 0$ in $\F_p^4$. (Sharpness at $p \equiv 3 \pmod 4$: at $p = 3, g = 2$, $(0,1,1,2) \neq 0$ satisfies $N_4 = 0$, certified in \code{control_p5_quartic_norm_fails_p3mod4}.)
+\item (\code{trilinear_base_count_exact}, \code{trilinearRec_closed_form}, \code{cardA5_closed_form}) Tracking zero-sum vs.\ nonzero-sum counts $(Z_m, W_m)$ of $\sum_{j=1}^m x_j y_j z_j \pmod p$ yields the exact linear recurrence and closed form
+\[
+|A_5(p, m)| \;=\; p^{3m+3} - (p^3 - 1) \, p^m (2p - 1)^m \;=\; \frac{|G|}{p}\Bigl(1 - \bigl(1 - p^{-3}\bigr)\Bigl(\frac{2p-1}{p^2}\Bigr)^m\Bigr).
+\]
+\item (\code{a5_5ap_forces_du_zero}) For every $5$-AP $\{(x + t dx, y + t dy, z + t dz, u + t du)\}_{t=0}^4 \subset A_5(p, m)$ with $p \ge 5$, taking the $4$th finite difference annihilates the degree-$3$ trilinear form $\sum x_j y_j z_j$ and leaves $24 N_4(du) \equiv 0 \pmod p$, forcing $du = 0$ identically.
+\item (\code{deg5AP_single_coord_le}, \code{degU2_single_coord_le}, \code{count_prodList_all_le}) For any nonzero linear combination $(\alpha, \beta, \gamma) \in \F_p^3 \setminus \{0\}$, the single-coordinate $5$-AP degeneracy locus has size $\le 2 p^3$; for any nonzero $(\alpha, \beta, \gamma, \delta) \in \F_p^4 \setminus \{0\}$, the single-coordinate $U^2$-energy degeneracy locus has size $\le 2 p^5$; and product-locus lifting bounds $m$-coordinate degeneracy exponentially by $(2p^3)^m$ and $(2p^5)^m$.
+\item (\code{a5_alpha8_product_scaling}, \code{a5_asymptotic_beats_alpha5_at_p5}, \code{a5_p5_m1_exact_oracle}) Under $t$-fold direct products, an $\alpha^8$ bound scales multiplicatively to arbitrarily small density $\alpha = p^{-t}$; at $(p, m) = (5, 12)$, the upper bound achieves $> 50\times$ suppression below random $\alpha^5 |G|^2$; and at $(p, m) = (5, 1)$, pure-kernel exact enumeration certifies $|N_4^{-1}(0)| = 1$, $|N_4^{-1}(1)| = 156$, $|A_5(5,1)| = 10{,}045$, $\#\mathrm{5AP}(A_5(5,1)) = 11{,}785$, and $18 \cdot \#\mathrm{5AP} \cdot (5^7)^3 < |A_5(5,1)|^5$ ($> 18\times$ below random).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Symbolic $m$-Dimensional Assembly Boundary]
+Parts~(1)--(5) of Theorem~\ref{thm:p5-a5} are 100\% machine-checked in \code{OddKGowersAndRudinSquaresEnergy.lean}. In the analytical proof for general $m$, once $du = 0$ is forced by part~(3), the $5$-AP condition reduces to four linear equations in $(x, dx) \in \F_p^{2m}$ whose $4 \times 2m$ coefficient matrix $M(y, dy, z, dz)$ fails to have full rank~$4$ only when a nonzero linear combination $(\alpha, \beta, \gamma, \delta)$ annihilates every coordinate block; part~(4) bounds the full-rank complement exponentially by $O((2p^3)^m)$, while each full-rank fiber has exact size $p^{2m-4}$ (cf.\ the independently formalized all-$(k,n)$ Gaussian kernel duality in \code{0TH-2026-098}~\cite{Donahue2026R317}), yielding $\#\mathrm{5AP}(A_5) = O(p^{-8} |G|^2) = O(\alpha^8 |G|^2)$. We flag explicitly in \code{LIMITATIONS.md} that our Lean module machine-proves every algebraic, recurrence, $d_u = 0$, degenerate-locus, scaling, and concrete $(5,1)$ oracle component rather than a single symbolic finite-list sum over $\F_p^{6m+4}$.
+\end{remark}
+
+\subsection{Rudin Squares-in-AP Energy--Divisor Bottleneck}
+
+Rudin's Conjecture~\cite{Rudin1960} asks whether an $N$-term arithmetic progression $a + d \cdot \{0, 1, \dots, N-1\}$ ($d \ge 1$) contains $Q(N) = O(\sqrt{N})$ perfect squares; Bombieri--Granville--Pintz~\cite{BombieriGranvillePintz1992} proved $O(N^{2/3 + o(1)})$, later improved toward $N^{3/5 + o(1)}$, while Cushman--Glidewell~\cite{CushmanGlidewell2026} recently highlighted the additive-energy pathway via difference-of-squares divisors.
+
+\begin{theorem}[Rudin Squares-in-AP Energy--Divisor Bottleneck \& Small-Length Witnesses]
+\label{thm:p5-rudin}
+Let $N, d \ge 1$, $a \in \N$, and let $A$ be a duplicate-free list of nonnegative integers whose squares lie in the $N$-term arithmetic progression $\{a + d \cdot i : 0 \le i < N\}$, with index map $x \mapsto \mathrm{idx}(x) = (x^2 - a)/d \in [0, N)$.
+\begin{enumerate}
+\item (\code{rudin_energy_to_cardinality_bridge}) For any subset $S \subseteq [0, N)$, $|S|^4 \le (2N - 1) E_2(S)$.
+\item (\code{squares_diff_divisor_bound}) For every $s \ge 1$, the difference-of-squares representation count $r_{A^2 - A^2}(s) = |\{(x,y) \in A^2 : x^2 - y^2 = s\}|$ satisfies $r_{A^2 - A^2}(s) \le \tau(s)$ (the divisor count of~$s$).
+\item (\code{squares_ap_energy_divisor_bound}) If $\tau(x^2 - y^2) \le M$ for all $x, y \in A$ with $y^2 < x^2$, then the additive energy of the index set $S = \mathrm{idx}(A)$ obeys
+\[
+E_2(S) \;\le\; (M + 1) |A|^2 \qquad\text{and}\qquad |A|^2 \;\le\; (2N - 1)(M + 1).
+\]
+\item (\code{rudin_small_length_witnesses}) On the progression $1 + 24 \cdot [0, 8)$, the squares of $A = \{1, 5, 7, 11, 13\}$ occupy indices $\{0, 1, 2, 5, 7\}$, certifying $Q(3) \ge 3$, $Q(6) \ge 4$, $Q(8) \ge 5$, and exact index additive energy $E_2(\{0,1,2,5,7\}) = 57$ (with $5^4 = 625 \le 15 \cdot 57 = 855$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) applies Cauchy--Schwarz to $\sum_{t=0}^{2N-2} r_{S+S}(t) = |S|^2$. Part~(2) injects every solution $x^2 - y^2 = (x-y)(x+y) = s \ge 1$ into the divisor $x - y \mid s$, because $u = x - y$ and $v = s/u = x + y$ uniquely determine $x = (u+v)/2$ and $y = (v-u)/2$. For (3), the index additive energy equals the difference energy $E_2(S) = \sum_{x,y \in A} r_{A^2 - A^2}(|x^2 - y^2|)$ since $x_1^2 - y_1^2 = x_2^2 - y_2^2 \iff \mathrm{idx}(x_1) - \mathrm{idx}(y_1) = \mathrm{idx}(x_2) - \mathrm{idx}(y_2)$ for $d \ge 1$; the diagonal contributes $|A|^2$, while each off-diagonal pair contributes at most $M$ by part~(2), giving $E_2(S) \le (M+1)|A|^2$. Combining with part~(1) and cancelling $|A|^2$ yields $|A|^2 \le (2N - 1)(M + 1)$.
+\end{proof}
+
+\FloatBarrier
+
+\section{Lean 4 Verification Architecture, Controls, and Epistemic Disclosure}
+
+\subsection{Zero-Mathlib Kernel Trust Base and Independent Replay}
+
+The formalization comprises \code{12} Lean~4.36.0 files (\code{9,008} lines, \code{264} theorems, \code{141} definitions) with zero external dependencies (\code{mathlib: false}), strict compiler flags (\code{autoImplicit = false}, \code{warningAsError = true}), and zero forbidden constructs (\code{0 sorry}, \code{0 admit}, \code{0 native_decide}, \code{0 axiom}, \code{0 unsafe}, \code{0 partial}). The Palomar interface decouples \code{15} pure-\code{Prop} specifications in \code{Challenge.lean} (3 per pillar) from their proofs in \code{Solution.lean} (\code{comparator.json}). Running \code{VerifyAxioms.lean} audits all \code{85} headline, control, and \code{Solution} declarations strictly within Lean's standard allowlist \code{[propext, Classical.choice, Quot.sound]}: \code{35/85} declarations are strictly choice-free (\code{[propext, Quot.sound]} or \code{[propext]}), and \code{5/85} are strictly zero-axiom. Both \code{lake env leanchecker --fresh MetaFrontier} and \code{lake env leanchecker --fresh Solution} pass with exit code~$0$.
+
+\subsection{Non-Vacuity Witnesses and Adversarial Negative Controls}
+
+To rule out vacuous hypotheses or hidden boundary loopholes, \code{MetaFrontier/NonVacuityAndControls.lean} certifies \code{10} paired positive witnesses and sharp negative controls (Table~\ref{tab:controls}). Independently, \code{scripts/verify_meta_frontier.py --tamper-test} passes an AST self-audit certifying zero floating-point literals, zero \code{float()} calls, and zero \code{ast.Div} operators, executes \code{385} exact integer/\code{Fraction} checks (\code{P1=252, P2=45, P3=36, P4=27, P5=25}), and runs a live negative tamper test confirming that the Lean~4.36.0 kernel rejects a deliberately false theorem with non-zero exit code.
+
+\begin{table}[htbp]
+\centering
+\caption{The 10 machine-checked non-vacuity witnesses and sharp adversarial controls in \code{MetaFrontier/NonVacuityAndControls.lean}.}
+\label{tab:controls}
+\scriptsize
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{7.1cm}l@{}}
+\toprule
+\# & Lean Declaration & Hypothesis / Sharpness Property Certified & Axioms \\
+\midrule
+1 & \code{control_p1_fekete_oscillation_nonvacuity} & Instantiates $[1/6,1/2]$ oscillator and constructive Guerra--Toninelli bound on $a(n)=2n$ & Standard \\
+2 & \code{control_p1_unamortized_rank_blocks_behrend} & Proves $L_0=3, D_0=9$ violates $3^6=729 \le 54$: unamortized rank-$4$ cannot hit Behrend & Choice-free \\
+3 & \code{control_p2_u2r_u3r_sifting_nonvacuity} & Instantiates $U^{2,2r}$ ($r=2$), $U^{3,2r}$ ($r=2$), and core truncation on $A=\{0,1,2,3\} \subset \Z/5\Z$ & Standard \\
+4 & \code{control_p2_even_modulus_3ap_obstruction} & At even $N=4$, $A=\{0,2\}$ gives $4(4+4)=32 \neq 16$: $\gcd(2,N)=1$ is sharp & Zero-axiom \\
+5 & \code{control_p3_vdw_prime_vs_composite_nonvacuity} & Certifies $W(5)=21$, $W(4)=12$, $W(6)=28$, and $W(10) \ge 69$ jointly & Standard \\
+6 & \code{control_p3_prime_ceiling_fails_composite} & Refutes $W(4)=13$ and $W(6)=31$: primality in Theorem~\ref{thm:p3-iff-prime} is sharp & Standard \\
+7 & \code{control_p4_2color_vs_3color_separation_z19} & On $\Z/19\Z$: $2$-color $3$-APs are common ($\ge 361/4$) while $3$-color hits $25/361 < 1/9$ & Standard \\
+8 & \code{control_p4_schur_holds_at_even_N2_while_3ap_fails} & At $N=2$: Schur identity holds ($4\cdot 1=4$) while $3$-AP fails ($4\cdot 4 \neq 4$) & Zero-axiom \\
+9 & \code{control_p5_quartic_norm_fails_p3mod4} & At $p=3 \equiv 3 \pmod 4$, $g=2$ non-residue, $N_4(0,1,1,2)=0$: $p \equiv 1 \pmod 4$ is sharp & Choice-free \\
+10 & \code{control_p5_rudin_nonvacuity_and_s0_counterexample} & Certifies Rudin $8$-term AP ($E=57 \le 425$) and refutes $s=0$ ($r(0)=1 > 0 = \tau(0)$) & Zero-axiom \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\subsection{Limitations and AI-Assistance Disclosure}
+
+\textbf{Open Problems Remaining Open.} Erd\H{o}s Problem~\#142 (\$10{,}000), Rudin's Conjecture ($Q(N) = O(\sqrt{N})$), quasipolynomial bounds for $r_4(N)$, general composite mixed van der Waerden formulas for prime gaps $g \ge 3$, and exact asymptotic Ramsey multiplicity constants for $2$-color $4$-APs and $3$-color $3$-APs remain \emph{open worldwide}. Zero grand Mega-Atlas problems ($0/1{,}900$) are claimed retired.
+
+\textbf{CRediT \& AI-Assistance Disclosure.} This research monograph and its accompanying Lean~4 codebase were directed and authored by Alexander Stephen Donahue with substantial AI-assisted mathematical exploration, Lean~4 proof engineering, and LaTeX typesetting. Every formal claim is independently checked by the Lean~4.36.0 kernel, \code{leanchecker --fresh}, \code{VerifyAxioms.lean}, and the zero-float Python oracle; the human author assumes sole scholarly responsibility for all claims, scope boundaries, and any remaining errors. This work has not undergone external journal peer review.
+
+\FloatBarrier
+
+\begingroup
+\raggedright
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\endgroup
+
+\end{document}

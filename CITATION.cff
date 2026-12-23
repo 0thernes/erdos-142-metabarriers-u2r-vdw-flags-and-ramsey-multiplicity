@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you cite this formalization or monograph, please use the metadata below."
+type: software
+title: "Zero-Mathlib Lean 4 Formalization of Erdos #142 Structural Meta-Barriers, Spectral-Positivity-Free U^{2,2r}/U^{3,2r} Sifting, Diagonal Mixed van der Waerden Primality Boundaries, Additive Flag-SOS Multiplicity Disproofs, Odd-k=5 Quartic-Norm Uniformity Separation, and Rudin Squares-in-AP Energy"
+version: "1.0.0"
+date-released: "2026-12-23"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+repository-code: "https://github.com/0thernes/erdos-142-metabarriers-u2r-vdw-flags-and-ramsey-multiplicity"
+license: Apache-2.0
+keywords:
+  - additive combinatorics
+  - Erdos problem 142
+  - Kelley-Meka uniformity norms
+  - diagonal mixed van der Waerden numbers
+  - additive flag algebras
+  - Ramsey multiplicity
+  - Gowers uniformity norms
+  - Rudin conjecture squares in arithmetic progressions
+  - Lean 4
+  - formal verification

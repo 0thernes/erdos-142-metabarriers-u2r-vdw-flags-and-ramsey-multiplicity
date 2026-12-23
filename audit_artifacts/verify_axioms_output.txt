@@ -1,0 +1,114 @@
+'MetaFrontier.Erdos142MetaBarriers.fekete_subadditive_of_antitone_density' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.fekete_product_exponent_oscillation_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.fixed_exponent_constant_oscillation_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.faulhaber_power_sum_lower' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.unamortized_density_increment_rank_barrier' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.unamortized_sanders_rank_locked_at_sixth' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.killer_b_multiplicative_scale_collapse' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.amortized_rank_necessary_for_behrend_half' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Erdos142MetaBarriers.constructive_fekete_guerra_toninelli_criterion' depends on axioms: [propext,
+ Quot.sound]
+'MetaFrontier.KelleyMekaU2r.nat_weighted_holder' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.KelleyMekaU2r.u2r_eq_gowers_u2_at_r1' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.KelleyMekaU2r.u2r_moment_monotonicity' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.KelleyMekaU2r.leng_milicevic_u2r_3ap_sifting_all_r' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.KelleyMekaU2r.u3r_eq_gowers_u3_at_r1' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.KelleyMekaU2r.u3r_4ap_sifting_sharp_all_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.KelleyMekaU2r.yao_zhi_weighted_collision_cs' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.KelleyMekaU2r.fractional_energy_log_convexity_all_rationals' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.KelleyMekaU2r.double_popular_sum_core_truncation' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.MixedVdW.kap_free_complement_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.diagonal_mixed_vdw_upper_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.diagonal_mixed_vdw_prime_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.monotone_distinct_mod_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.diagonal_mixed_vdw_composite_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.diagonal_mixed_vdw_ceiling_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.diagonal_mixed_vdw_shift_lower_all_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.diagonal_mixed_vdw_composite_jump_k10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.exact_W2_eq_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.exact_W3_eq_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.exact_W4_eq_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.exact_W5_eq_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.MixedVdW.exact_W6_eq_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.AdditiveFlags.exact_2color_3ap_commonality_all_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.AdditiveFlags.two_color_3ap_commonality_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.AdditiveFlags.dense_single_set_3ap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.AdditiveFlags.exact_2color_schur_commonality_all_N' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.AdditiveFlags.exact_2color_4ap_flag_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.AdditiveFlags.ap3Count_periodic_lift' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.AdditiveFlags.ap4Count_periodic_lift' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.AdditiveFlags.wolf_4ap_noncommonality_all_M' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.AdditiveFlags.exact_3color_3ap_mono_rainbow_sos_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.AdditiveFlags.three_color_3ap_noncommonality_all_M' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.AdditiveFlags.flag_sos_nonneg' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.AdditiveFlags.flag_psd_dual_lower_bound' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.AdditiveFlags.flag_cert_2color_3ap_goodman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.AdditiveFlags.flag_cert_3color_3ap_rainbow_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.OddKAndRudin.quarticNorm_anisotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.trilinear_base_count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.trilinearRec_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.cardA5_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.count_prodList_all_le' depends on axioms: [propext]
+'MetaFrontier.OddKAndRudin.deg5AP_single_coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.degU2_single_coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.a5_5ap_forces_du_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.a5_alpha8_product_scaling' depends on axioms: [propext]
+'MetaFrontier.OddKAndRudin.a5_asymptotic_beats_alpha5_at_p5' does not depend on any axioms
+'MetaFrontier.OddKAndRudin.a5_p5_m1_exact_oracle' depends on axioms: [propext]
+'MetaFrontier.OddKAndRudin.rudin_energy_to_cardinality_bridge' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.OddKAndRudin.squares_diff_divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.squares_ap_energy_divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.OddKAndRudin.rudin_small_length_witnesses' does not depend on any axioms
+'MetaFrontier.Controls.control_p1_fekete_oscillation_nonvacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.Controls.control_p1_unamortized_rank_blocks_behrend' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Controls.control_p2_u2r_u3r_sifting_nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetaFrontier.Controls.control_p2_even_modulus_3ap_obstruction' does not depend on any axioms
+'MetaFrontier.Controls.control_p3_vdw_prime_vs_composite_nonvacuity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.Controls.control_p3_prime_ceiling_fails_composite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.Controls.control_p4_2color_vs_3color_separation_z19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MetaFrontier.Controls.control_p4_schur_holds_at_even_N2_while_3ap_fails' does not depend on any axioms
+'MetaFrontier.Controls.control_p5_quartic_norm_fails_p3mod4' depends on axioms: [propext, Quot.sound]
+'MetaFrontier.Controls.control_p5_rudin_nonvacuity_and_s0_counterexample' does not depend on any axioms
+'Solution.solve_fekete_exponent_and_constant_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_unamortized_rank_wall_and_amortization' depends on axioms: [propext, Quot.sound]
+'Solution.solve_constructive_fekete_guerra_toninelli' depends on axioms: [propext, Quot.sound]
+'Solution.solve_leng_milicevic_u2r_3ap_sifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_higher_order_u3r_4ap_sifting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_yao_zhi_fractional_energy_and_popular_core' depends on axioms: [propext, Quot.sound]
+'Solution.solve_diagonal_mixed_vdw_ceiling_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_diagonal_mixed_vdw_shift2_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_diagonal_mixed_vdw_exact_w2_to_6_and_k10_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Solution.solve_exact_2color_3ap_schur_and_4ap_flag_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Solution.solve_infinite_4ap_and_3color_3ap_noncommonality' depends on axioms: [propext, Quot.sound]
+'Solution.solve_flag_psd_soundness_and_3color_mono_rainbow_sos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Solution.solve_quartic_norm_anisotropy_and_card_a5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_oddk5_degenerate_loci_and_alpha8_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.solve_rudin_squares_ap_energy_divisor_bottleneck' depends on axioms: [propext, Classical.choice, Quot.sound]

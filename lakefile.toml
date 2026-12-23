@@ -1,0 +1,19 @@
+name = "erdos-142-metabarriers-u2r-vdw-flags-and-ramsey-multiplicity"
+version = "1.0.0"
+defaultTargets = ["MetaFrontier", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "MetaFrontier"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"
